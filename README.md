@@ -25,3 +25,30 @@ You should now have **Snake** executable in the build folder.
 
 # Controls
 **Arrows** to turn, **Escape** to quit and **Enter** to start new game when dead.
+
+## PS Vita port
+
+### Build
+
+Requires VitaSDK, CMake, SDL2 and SDL2_image.
+
+    vdpm install sdl2 sdl2_image
+    cmake -S . -B out/vita -DBUILD_VITA=ON
+    cmake --build out/vita
+
+### Prepare game data
+
+    python3 tools/prepare_data.py build ../snake-vita-data/snake-vita
+
+Copy the prepared snake-vita folder to ux0:data/.
+Install out/vita/Snake.vpk using VitaShell or Vita3K.
+
+### Controls
+
+- D-pad: move
+- Cross: restart
+- Select: exit
+
+### Known issues
+
+See [KNOWN-ISSUES.md](KNOWN-ISSUES.md).
