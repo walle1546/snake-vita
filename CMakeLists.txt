@@ -24,9 +24,6 @@ if(BUILD_VITA)
     vita_create_vpk(Snake.vpk GSHA00001 Snake.self
         VERSION 01.00
         NAME "Snake Vita"
-        FILE build/img/grass.png img/grass.png
-        FILE build/img/apple.png img/apple.png
-        FILE build/img/snake.png img/snake.png
     )
 else()
     find_package(PkgConfig REQUIRED)

@@ -13,9 +13,9 @@ void process( SDL_Renderer * renderer ) {
     int running = 1, eaten = 0, grow = 0, alive = 1;
 
     /*Textures*/
-    SDL_Texture * grass_tex = load_texture( renderer, "img/grass.png" );
-    SDL_Texture * apple_tex = load_texture( renderer, "img/apple.png" );
-    SDL_Texture * snake_tex = load_texture( renderer, "img/snake.png" );
+    SDL_Texture * grass_tex = load_texture( renderer, ASSET_DIR "grass.png" );
+    SDL_Texture * apple_tex = load_texture( renderer, ASSET_DIR "apple.png" );
+    SDL_Texture * snake_tex = load_texture( renderer, ASSET_DIR "snake.png" );
 
     /* Randomize */
     srand( time(0) );

@@ -12,6 +12,11 @@
 #define WIN_SCALE 6
 #define FPS 60
 #define KEY_COUNT 322
+#ifdef SNAKE_VITA
+#define ASSET_DIR "ux0:data/snake-vita/img/"
+#else
+#define ASSET_DIR "img/"
+#endif
 
 #define PI 3.14159265
 
