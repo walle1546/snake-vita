@@ -2,6 +2,10 @@
 #include "game.h"
 #include "draw.h"
 
+#ifdef SNAKE_VITA
+#include <psp2/ctrl.h>
+#endif
+
 int KEYS[KEY_COUNT];
 
 void process( SDL_Renderer * renderer ) {
@@ -95,6 +99,16 @@ void cap_framerate( Uint32 starting_tick ) {
 }
 
 void input( int * running ) {
+    #ifdef SNAKE_VITA
+    SceCtrlData pad = {0};
+    sceCtrlPeekBufferPositive(0, &pad, 1);
+    KEYS[SDL_SCANCODE_UP] = !!(pad.buttons & SCE_CTRL_UP);
+    KEYS[SDL_SCANCODE_DOWN] = !!(pad.buttons & SCE_CTRL_DOWN);
+    KEYS[SDL_SCANCODE_LEFT] = !!(pad.buttons & SCE_CTRL_LEFT);
+    KEYS[SDL_SCANCODE_RIGHT] = !!(pad.buttons & SCE_CTRL_RIGHT);
+    KEYS[SDL_SCANCODE_RETURN] = !!(pad.buttons & SCE_CTRL_CROSS);
+    KEYS[SDL_SCANCODE_ESCAPE] = !!(pad.buttons & SCE_CTRL_SELECT);
+    #endif
     SDL_Event event;
 
     while ( SDL_PollEvent( &event ) ) {

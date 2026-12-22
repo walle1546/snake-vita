@@ -11,6 +11,7 @@ add_executable(Snake src/main.c src/game.c src/draw.c)
 target_include_directories(Snake PRIVATE inc)
 
 if(BUILD_VITA)
+    target_compile_definitions(Snake PRIVATE SNAKE_VITA)
     include("$ENV{VITASDK}/share/vita.cmake" REQUIRED)
     find_package(SDL2 CONFIG REQUIRED)
     find_package(SDL2_image CONFIG REQUIRED)
