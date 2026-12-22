@@ -1,22 +1,35 @@
-cmake_minimum_required( VERSION 3.7 )
+cmake_minimum_required(VERSION 3.16)
+option(BUILD_VITA "Build for PS Vita" OFF)
 
-project( Snake )
+if(BUILD_VITA)
+    set(CMAKE_TOOLCHAIN_FILE "$ENV{VITASDK}/share/vita.toolchain.cmake" CACHE FILEPATH "Vita toolchain")
+endif()
 
-set( TARGET Snake )
+project(Snake C)
 
-include( FindPkgConfig )
+add_executable(Snake src/main.c src/game.c src/draw.c)
+target_include_directories(Snake PRIVATE inc)
 
-pkg_search_module( SDL2 REQUIRED sdl2 )
-pkg_search_module( SDL2IMAGE REQUIRED SDL2_image>=2.0.0 )
-
-include_directories( inc )
-include_directories( ${SDL2_INCLUDE_DIRS} )
-include_directories( ${SDL2IMAGE_INCLUDE_DIRS} )
-
-file( GLOB SOURCES "src/*.c" )
-
-add_executable( ${TARGET} ${SOURCES} )
-
-target_link_libraries( ${TARGET} ${SDL2_LIBRARIES} )
-target_link_libraries( ${TARGET} ${SDL2IMAGE_LIBRARIES} )
-target_link_libraries( ${TARGET} m )
+if(BUILD_VITA)
+    include("$ENV{VITASDK}/share/vita.cmake" REQUIRED)
+    find_package(SDL2 CONFIG REQUIRED)
+    find_package(SDL2_image CONFIG REQUIRED)
+    target_link_libraries(SDL2_image::SDL2_image-static INTERFACE pthread)
+    if(TARGET SDL2::SDL2main)
+        target_link_libraries(Snake PRIVATE SDL2::SDL2main)
+    endif()
+    target_link_libraries(Snake PRIVATE SDL2_image::SDL2_image-static SDL2::SDL2-static m)
+    vita_create_self(Snake.self Snake)
+    vita_create_vpk(Snake.vpk GSHA00001 Snake.self
+        VERSION 01.00
+        NAME "Snake Vita"
+        FILE build/img/grass.png img/grass.png
+        FILE build/img/apple.png img/apple.png
+        FILE build/img/snake.png img/snake.png
+    )
+else()
+    find_package(PkgConfig REQUIRED)
+    pkg_check_modules(SDL2 REQUIRED IMPORTED_TARGET sdl2)
+    pkg_check_modules(SDL2IMAGE REQUIRED IMPORTED_TARGET SDL2_image)
+    target_link_libraries(Snake PRIVATE PkgConfig::SDL2IMAGE PkgConfig::SDL2 m)
+endif()
