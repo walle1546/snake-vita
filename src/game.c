@@ -2,6 +2,8 @@
 #include "game.h"
 #include "draw.h"
 
+int KEYS[KEY_COUNT];
+
 void process( SDL_Renderer * renderer ) {
     Uint32 starting_tick;
     int running = 1, eaten = 0, grow = 0, alive = 1;

@@ -29,6 +29,6 @@ typedef struct {
     double angle;
 } Segment;
 
-int KEYS[KEY_COUNT];
+extern int KEYS[KEY_COUNT];
 
 #endif /* MAIN_H */
